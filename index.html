@@ -286,18 +286,27 @@ body:has(dialog[open]),body.drawer{overflow:hidden}
  #large #bigsvg{width:max(100%,580px);max-height:480px}
  #large #minimize{position:sticky;float:right;right:12px;top:12px;z-index:5}
 }
+
+.chapters{display:flex;gap:9px;margin-top:13px}
+.chapters a{flex:1;padding:9px 5px;text-align:center;font-weight:580;font-size:.875rem;border:1px solid var(--line);border-radius:9px;color:var(--copy)}
+body[data-chapter="6"] .chapters a:first-child,body[data-chapter="7"] .chapters a:last-child,.chapters a:hover{color:var(--ink);background:var(--pale);border-color:var(--pale)}
+#credit{margin-top:19px;text-align:center;color:var(--muted);line-height:1.55;font-size:.8rem}
+@media(max-width:460px){.heading{flex-wrap:wrap;row-gap:6px}.heading #category{font-size:.75rem;max-width:43%}}
+@media(max-width:360px){.heading #category{order:3;max-width:100%}.heading{column-gap:40px}}
+@media(max-height:650px){.progress{padding:12px 22px}.side-top{padding-block:9px}.search{margin-top:6px}.chapters{margin-top:6px}}
 </style>
 <script>try{document.documentElement.dataset.tema=localStorage.tema||''}catch{}</script>
 </head>
 <body>
 <header>
- <div class="brand"><button id="menu" class="icon" aria-label="Soru bankasını aç" aria-controls="bank" aria-expanded="false"></button><a href="#/soru/2.19" aria-label="StatikLab ana sayfa"><img width="36" height="36" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzOCAzOCIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik0zIDMxIDE3IDZhMi4xIDIuMSAwIDAgMSAzLjcgMEwzNSAzMSIgc3Ryb2tlPSIjMjU2M2ViIiBzdHJva2Utd2lkdGg9IjQuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMyAzMWgzMk0xMiAxNmgxNEwxNyAzMSIgc3Ryb2tlPSIjMjU2M2ViIiBzdHJva2Utd2lkdGg9IjMuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8ZyBmaWxsPSIjZmZmIiBzdHJva2U9IiMyNTYzZWIiIHN0cm9rZS13aWR0aD0iMi43Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMzEiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzNCIgY3k9IjMxIiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMTkiIGN5PSI1LjUiIHI9IjMiLz48L2c+PC9zdmc+Cg==" alt="">Statik<span>Lab</span></a></div>
+ <div class="brand"><button id="menu" class="icon" aria-label="Soru bankasını aç" aria-controls="bank" aria-expanded="false"></button><a href="#/soru/6.1" aria-label="StatikLab ana sayfa"><img width="36" height="36" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzOCAzOCIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik0zIDMxIDE3IDZhMi4xIDIuMSAwIDAgMSAzLjcgMEwzNSAzMSIgc3Ryb2tlPSIjMjU2M2ViIiBzdHJva2Utd2lkdGg9IjQuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMyAzMWgzMk0xMiAxNmgxNEwxNyAzMSIgc3Ryb2tlPSIjMjU2M2ViIiBzdHJva2Utd2lkdGg9IjMuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8ZyBmaWxsPSIjZmZmIiBzdHJva2U9IiMyNTYzZWIiIHN0cm9rZS13aWR0aD0iMi43Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMzEiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzNCIgY3k9IjMxIiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMTkiIGN5PSI1LjUiIHI9IjMiLz48L2c+PC9zdmc+Cg==" alt="">Statik<span>Lab</span></a></div>
  <div class="tools"><button id="saved"></button><span class="divider"></span><button id="theme" class="icon"></button></div>
 </header>
 <div id="shade" hidden></div>
 <aside id="bank" aria-label="Soru bankası">
  <div class="side-top"><div class="side-title"><h2>Soru bankası</h2><button class="icon" id="close" aria-label="Menüyü kapat"></button></div>
- <label class="search"><span id="searchicon"></span><input type="search" placeholder="Soru ara..." id="search" aria-label="Soru ara" autocomplete="off"></label></div>
+ <label class="search"><span id="searchicon"></span><input type="search" placeholder="Soru ara..." id="search" aria-label="Soru ara" autocomplete="off"></label>
+ <div class="chapters"><a href="#/soru/6.1">6. Bölüm</a><a href="#/soru/7.1">7. Bölüm</a></div></div>
  <nav id="topics" aria-label="Konular"></nav>
  <div class="progress" id="progress"></div>
 </aside>
@@ -317,67 +326,36 @@ body:has(dialog[open]),body.drawer{overflow:hidden}
   <span id="hints"></span>
   <button id="next" class="navbutton"></button>
  </div>
+<p id="credit" hidden></p>
 </article></main>
 <dialog id="bookmarks" aria-labelledby="savedtitle"><div class="side-title"><h2 id="savedtitle">Kaydedilenler</h2><button id="dismiss" class="icon" aria-label="Kapat"></button></div><div id="savedlist"></div></dialog>
 <dialog id="large" aria-label="Büyütülmüş şekil"><button id="minimize" class="icon" aria-label="Kapat"></button><div id="bigsvg"></div></dialog>
 <script type="application/json" id="sorular">[
-  {
-    "id":"2.19","konu":"Kuvvet bileşkesi","baslik":"Bileşke kuvvet ve moment",
-    "soru":"Şekildeki kuvvetlerin bileşkesinin büyüklüğünü ve yönünü, ardından A noktasına göre toplam momentini hesaplayın.",
-    "araliklar":[2,3,2],
-    "kuvvetler":[{"nokta":"B","N":500,"yon":"sol-yukarı","eksen":"y","aci":45},{"nokta":"C","N":600,"yon":"aşağı"},{"nokta":"D","N":300,"yon":"sağ-yukarı","eksen":"x","aci":30}],
-    "adimlar":["sekil","ayir-1","ayir-3","topla","bileske","moment-1","moment-2","moment-3","sonuc"]
-  },
-  {
-    "id":"2.20","konu":"Kuvvet bileşkesi","baslik":"İki eğik kuvvet",
-    "soru":"B ve C noktalarındaki kuvvetlerin bileşkesini bulun. Bileşkenin pozitif x ekseniyle yaptığı açıyı hesaplayın.",
-    "araliklar":[1,2],
-    "kuvvetler":[{"nokta":"B","N":250,"yon":"sol-yukarı","eksen":"x","aci":30},{"nokta":"C","N":480,"yon":"sağ-yukarı","eksen":"y","aci":40}],
-    "adimlar":["sekil","ayir-1","ayir-2","topla","bileske"]
-  },
-  {
-    "id":"2.21","konu":"Kuvvet bileşkesi","baslik":"Paralel kuvvetlerin bileşkesi",
-    "soru":"Kirişe etki eden paralel kuvvetlerin bileşkesini ve bu bileşkenin etki çizgisinin A noktasına uzaklığını bulun.",
-    "araliklar":[1.5,2,1.5],
-    "kuvvetler":[{"nokta":"B","N":450,"yon":"aşağı"},{"nokta":"C","N":200,"yon":"yukarı"},{"nokta":"D","N":350,"yon":"aşağı"}],
-    "adimlar":["sekil","topla","bileske","moment-1","moment-2","moment-3","sonuc","konum"]
-  },
-  {
-    "id":"3.01","konu":"Moment","baslik":"Tek kuvvetin momenti",
-    "soru":"B noktasına uygulanan kuvvetin A noktasına göre momentini ve dönme yönünü bulun.",
-    "araliklar":[2.5],"kuvvetler":[{"nokta":"B","N":320,"yon":"aşağı"}],
-    "adimlar":["sekil","moment-1","sonuc"]
-  },
-  {
-    "id":"3.02","konu":"Moment","baslik":"Eğik kuvvetin momenti",
-    "soru":"Kirişin ucundaki eğik kuvveti bileşenlerine ayırın ve A noktasına göre momentini hesaplayın.",
-    "araliklar":[3],"kuvvetler":[{"nokta":"B","N":750,"yon":"sağ-yukarı","eksen":"y","aci":30}],
-    "adimlar":["sekil","ayir-1","moment-1","sonuc"]
-  },
-  {
-    "id":"3.03","konu":"Moment","baslik":"L biçimli kol",
-    "soru":"L biçimli kolun C noktasındaki kuvvetin yatay ve düşey bileşenlerinin A noktasına göre momentlerini ayrı ayrı bulun. Toplam momenti hesaplayın.",
-    "araliklar":[3],"yukseklik":1.5,"kuvvetler":[{"nokta":"C","N":400,"yon":"sağ-yukarı","eksen":"x","aci":30}],
-    "adimlar":["sekil","ayir-1","moment-1","sonuc"]
-  },
-  {
-    "id":"4.01","konu":"Denge","baslik":"Tek yüklü kiriş",
-    "soru":"A noktasında mafsallı, C noktasında makaralı mesnedi olan ağırlıksız kirişin mesnet tepkilerini bulun.",
-    "araliklar":[2,3],"kuvvetler":[{"nokta":"B","N":500,"yon":"aşağı"}],
-    "adimlar":["sekil","yatay","sag","sol","kontrol"]
-  },
-  {
-    "id":"4.02","konu":"Denge","baslik":"İki yüklü kiriş",
-    "soru":"A noktasında mafsallı, D noktasında makaralı mesnedi olan kirişin kendi ağırlığını ihmal ederek mesnet tepkilerini bulun.",
-    "araliklar":[2,3,1],"kuvvetler":[{"nokta":"B","N":240,"yon":"aşağı"},{"nokta":"C","N":360,"yon":"aşağı"}],
-    "adimlar":["sekil","yatay","sag","sol","kontrol"]
-  },
-  {
-    "id":"4.03","konu":"Denge","baslik":"Eğik yük altında denge",
-    "soru":"A noktasında mafsallı, D noktasında makaralı mesnedi olan ağırlıksız kirişte yatay ve düşey mesnet tepkilerini hesaplayın.",
-    "araliklar":[2,2,2],"kuvvetler":[{"nokta":"B","N":200,"yon":"sol-yukarı","eksen":"y","aci":45},{"nokta":"C","N":650,"yon":"aşağı"}],
-    "adimlar":["sekil","ayir-1","yatay","sag","sol","kontrol"]
-  }
+  {"id": "6.1", "konu": "6. Mesnet tepkileri", "baslik": "İki eğik yük ve bir düşey yük", "sayfa": "112", "soru": "Şekildeki kirişin A ve B mesnetlerindeki tepki kuvvetlerini bulun.", "L": 6, "B": 6, "h": 0, "yukler": [{"tip": "tekil", "x": 1, "F": 2, "aci": 45}, {"tip": "tekil", "x": 3, "F": 4, "aci": 90}, {"tip": "tekil", "x": 5, "F": 5, "aci": 120}], "adimlar": ["sekil", "yuk-1", "yuk-3", "scd", "yatay", "moment", "dusey", "kontrol"]},
+  {"id": "6.2", "konu": "6. Mesnet tepkileri", "baslik": "Düzgün yayılı yük", "sayfa": "112–113", "soru": "Şekildeki kirişin A ve B mesnetlerindeki tepki kuvvetlerini bulun.", "L": 5, "B": 5, "h": 0, "yukler": [{"tip": "yayılı", "a": 0, "b": 5, "q1": 5, "q2": 5}], "adimlar": ["sekil", "yuk-1", "scd", "yatay", "moment", "dusey", "kontrol"]},
+  {"id": "6.3", "konu": "6. Mesnet tepkileri", "baslik": "Tekil ve yayılı yükler", "sayfa": "113", "soru": "Şekildeki kirişin A ve B mesnetlerindeki tepki kuvvetlerini bulun.", "L": 7, "B": 7, "h": 0, "yukler": [{"tip": "tekil", "x": 1, "F": 5, "aci": 90}, {"tip": "tekil", "x": 2, "F": 3, "aci": 90}, {"tip": "yayılı", "a": 3, "b": 7, "q1": 2, "q2": 2}], "adimlar": ["sekil", "yuk-3", "scd", "yatay", "moment", "dusey", "kontrol"]},
+  {"id": "6.4", "konu": "6. Mesnet tepkileri", "baslik": "Aralıklı yayılı yükler", "sayfa": "114", "soru": "Şekildeki kirişin A ve B mesnetlerindeki tepki kuvvetlerini bulun.", "L": 5.5, "B": 5.5, "h": 0, "yukler": [{"tip": "yayılı", "a": 0, "b": 3, "q1": 4, "q2": 4}, {"tip": "yayılı", "a": 3.5, "b": 5.5, "q1": 4, "q2": 4}], "adimlar": ["sekil", "yuk-1", "yuk-2", "scd", "yatay", "moment", "dusey", "kontrol"]},
+  {"id": "6.5", "konu": "6. Mesnet tepkileri", "baslik": "Çıkmalı kiriş", "sayfa": "114–115", "soru": "B mesnedinin sağında çıkması olan kirişte A ve B mesnet tepkilerini bulun.", "L": 8, "B": 6, "h": 0, "yukler": [{"tip": "yayılı", "a": 0, "b": 3, "q1": 5, "q2": 5}, {"tip": "tekil", "x": 5, "F": 7, "aci": 90}, {"tip": "yayılı", "a": 6, "b": 8, "q1": 3, "q2": 3}], "adimlar": ["sekil", "yuk-1", "yuk-3", "scd", "yatay", "moment", "dusey", "kontrol"]},
+  {"id": "6.6", "konu": "6. Mesnet tepkileri", "baslik": "Azalan üçgen yük", "sayfa": "115", "soru": "Şekildeki kirişin A ve B mesnetlerindeki tepki kuvvetlerini bulun.", "L": 3, "B": 3, "h": 0, "yukler": [{"tip": "yayılı", "a": 0, "b": 3, "q1": 10, "q2": 0}], "adimlar": ["sekil", "yuk-1", "scd", "yatay", "moment", "dusey", "kontrol"]},
+  {"id": "6.7", "konu": "6. Mesnet tepkileri", "baslik": "Üçgen yük ve eğik kuvvet", "sayfa": "116", "soru": "Şekildeki kirişin A ve B mesnetlerindeki tepki kuvvetlerini bulun.", "L": 5, "B": 5, "h": 0, "yukler": [{"tip": "yayılı", "a": 0, "b": 3, "q1": 8, "q2": 0}, {"tip": "tekil", "x": 4, "F": 8, "aci": 60}], "adimlar": ["sekil", "yuk-1", "yuk-2", "scd", "yatay", "moment", "dusey", "kontrol"]},
+  {"id": "6.8", "konu": "6. Mesnet tepkileri", "baslik": "İki üçgen yük", "sayfa": "116–117", "soru": "Şekildeki kirişin A ve B mesnetlerindeki tepki kuvvetlerini bulun.", "L": 6, "B": 6, "h": 0, "yukler": [{"tip": "yayılı", "a": 0, "b": 2, "q1": 7, "q2": 0}, {"tip": "yayılı", "a": 2, "b": 6, "q1": 0, "q2": 9}], "adimlar": ["sekil", "yuk-1", "yuk-2", "scd", "yatay", "moment", "dusey", "kontrol"], "aciklama": "Ders notunun 117. sayfasındaki 4,33 m değeri şekille uyuşmuyor. Sağdaki üçgen yükün bileşkesi, B’den taban uzunluğunun üçte biri kadar soldadır."},
+  {"id": "6.14", "konu": "6. Mesnet tepkileri", "baslik": "Ankastre kirişte yayılı yük", "sayfa": "120–121", "soru": "Konsol kirişin A ankastresindeki yatay ve düşey tepki kuvvetlerini ve tepki momentini bulun.", "L": 3, "B": 0, "h": 0, "yukler": [{"tip": "yayılı", "a": 0, "b": 3, "q1": 4, "q2": 4}], "adimlar": ["sekil", "yuk-1", "scd", "yatay", "moment", "dusey", "kontrol"], "aciklama": "Ders notundaki eksi işareti, saat yönündeki ilk tepki varsayımından gelir. Burada saat yönünün tersini pozitif aldığımız için aynı yönü artı işaretiyle gösteriyoruz."},
+  {"id": "7.1", "konu": "7. Çerçeveler", "baslik": "Ortada düşey kuvvet", "sayfa": "132–133", "soru": "Şekildeki çerçevenin A ve B mesnetlerindeki tepki kuvvetlerini bulun. Her elemanın normal kuvvet, kesme kuvveti ve eğilme momenti diyagramlarını çizin.", "L": 3, "B": 3, "h": 3, "yukler": [{"tip": "tekil", "x": 1.5, "F": 10, "aci": 90}], "adimlar": ["sekil", "scd", "yatay", "moment", "dusey", "kontrol", "N", "V", "M"]},
+  {"id": "7.2", "konu": "7. Çerçeveler", "baslik": "Üst köşede yatay kuvvet", "sayfa": "133–134", "soru": "Şekildeki çerçevenin A ve B mesnetlerindeki tepki kuvvetlerini bulun. Her elemanın normal kuvvet, kesme kuvveti ve eğilme momenti diyagramlarını çizin.", "L": 3, "B": 3, "h": 3, "yukler": [{"tip": "yatay", "x": 3, "H": -8}], "adimlar": ["sekil", "scd", "yatay", "moment", "dusey", "kontrol", "N", "V", "M"]},
+  {"id": "7.3", "konu": "7. Çerçeveler", "baslik": "Yatay ve düşey kuvvetler", "sayfa": "134–135", "soru": "Şekildeki çerçevenin A ve B mesnetlerindeki tepki kuvvetlerini bulun. Her elemanın normal kuvvet, kesme kuvveti ve eğilme momenti diyagramlarını çizin.", "L": 4, "B": 4, "h": 3, "yukler": [{"tip": "tekil", "x": 1, "F": 18, "aci": 90}, {"tip": "yatay", "x": 4, "H": -10}], "adimlar": ["sekil", "scd", "yatay", "moment", "dusey", "kontrol", "N", "V", "M"]},
+  {"id": "7.4", "konu": "7. Çerçeveler", "baslik": "Tekil moment etkisi", "sayfa": "135–136", "soru": "Şekildeki çerçevenin A ve B mesnetlerindeki tepki kuvvetlerini bulun. Her elemanın normal kuvvet, kesme kuvveti ve eğilme momenti diyagramlarını çizin.", "L": 3, "B": 3, "h": 3, "yukler": [{"tip": "çift", "x": 1.5, "M": -12}], "adimlar": ["sekil", "yuk-1", "scd", "yatay", "moment", "dusey", "kontrol", "N", "V", "M"]},
+  {"id": "7.5", "konu": "7. Çerçeveler", "baslik": "Üst kirişte yayılı yük", "sayfa": "136–137", "soru": "Şekildeki çerçevenin A ve B mesnetlerindeki tepki kuvvetlerini bulun.", "L": 3, "B": 3, "h": 3, "yukler": [{"tip": "yayılı", "a": 0, "b": 3, "q1": 4, "q2": 4}], "adimlar": ["sekil", "yuk-1", "scd", "yatay", "moment", "dusey", "kontrol"]},
+  {"id": "7.6", "konu": "7. Çerçeveler", "baslik": "Kolonda yatay yayılı yük", "sayfa": "137–138", "soru": "Şekildeki çerçevenin A ve B mesnetlerindeki tepki kuvvetlerini bulun.", "L": 3, "B": 3, "h": 3, "yukler": [{"tip": "yatay", "x": 0, "H": 8}, {"tip": "tekil", "x": 1.5, "F": 12, "aci": 90}, {"tip": "yan", "q": 5}], "adimlar": ["sekil", "yuk-3", "scd", "yatay", "moment", "dusey", "kontrol"]},
+  {"id": "7.7", "konu": "7. Çerçeveler", "baslik": "Artan üçgen yük", "sayfa": "138–139", "soru": "Şekildeki çerçevenin A ve B mesnetlerindeki tepki kuvvetlerini bulun.", "L": 3, "B": 3, "h": 3, "yukler": [{"tip": "yayılı", "a": 0, "b": 3, "q1": 0, "q2": 6}], "adimlar": ["sekil", "yuk-1", "scd", "yatay", "moment", "dusey", "kontrol"]},
+  {"id": "2.19", "konu": "Kuvvet bileşkesi", "baslik": "Bileşke kuvvet ve moment", "soru": "Şekildeki kuvvetlerin bileşkesinin büyüklüğünü ve yönünü, ardından A noktasına göre toplam momentini hesaplayın.", "araliklar": [2, 3, 2], "kuvvetler": [{"nokta": "B", "N": 500, "yon": "sol-yukarı", "eksen": "y", "aci": 45}, {"nokta": "C", "N": 600, "yon": "aşağı"}, {"nokta": "D", "N": 300, "yon": "sağ-yukarı", "eksen": "x", "aci": 30}], "adimlar": ["sekil", "ayir-1", "ayir-3", "topla", "bileske", "moment-1", "moment-2", "moment-3", "sonuc"]},
+  {"id": "2.20", "konu": "Kuvvet bileşkesi", "baslik": "İki eğik kuvvet", "soru": "B ve C noktalarındaki kuvvetlerin bileşkesini bulun. Bileşkenin pozitif x ekseniyle yaptığı açıyı hesaplayın.", "araliklar": [1, 2], "kuvvetler": [{"nokta": "B", "N": 250, "yon": "sol-yukarı", "eksen": "x", "aci": 30}, {"nokta": "C", "N": 480, "yon": "sağ-yukarı", "eksen": "y", "aci": 40}], "adimlar": ["sekil", "ayir-1", "ayir-2", "topla", "bileske"]},
+  {"id": "2.21", "konu": "Kuvvet bileşkesi", "baslik": "Paralel kuvvetlerin bileşkesi", "soru": "Kirişe etki eden paralel kuvvetlerin bileşkesini ve bu bileşkenin etki çizgisinin A noktasına uzaklığını bulun.", "araliklar": [1.5, 2, 1.5], "kuvvetler": [{"nokta": "B", "N": 450, "yon": "aşağı"}, {"nokta": "C", "N": 200, "yon": "yukarı"}, {"nokta": "D", "N": 350, "yon": "aşağı"}], "adimlar": ["sekil", "topla", "bileske", "moment-1", "moment-2", "moment-3", "sonuc", "konum"]},
+  {"id": "3.01", "konu": "Moment", "baslik": "Tek kuvvetin momenti", "soru": "B noktasına uygulanan kuvvetin A noktasına göre momentini ve dönme yönünü bulun.", "araliklar": [2.5], "kuvvetler": [{"nokta": "B", "N": 320, "yon": "aşağı"}], "adimlar": ["sekil", "moment-1", "sonuc"]},
+  {"id": "3.02", "konu": "Moment", "baslik": "Eğik kuvvetin momenti", "soru": "Kirişin ucundaki eğik kuvveti bileşenlerine ayırın ve A noktasına göre momentini hesaplayın.", "araliklar": [3], "kuvvetler": [{"nokta": "B", "N": 750, "yon": "sağ-yukarı", "eksen": "y", "aci": 30}], "adimlar": ["sekil", "ayir-1", "moment-1", "sonuc"]},
+  {"id": "3.03", "konu": "Moment", "baslik": "L biçimli kol", "soru": "L biçimli kolun C noktasındaki kuvvetin yatay ve düşey bileşenlerinin A noktasına göre momentlerini ayrı ayrı bulun. Toplam momenti hesaplayın.", "araliklar": [3], "yukseklik": 1.5, "kuvvetler": [{"nokta": "C", "N": 400, "yon": "sağ-yukarı", "eksen": "x", "aci": 30}], "adimlar": ["sekil", "ayir-1", "moment-1", "sonuc"]},
+  {"id": "4.01", "konu": "Denge", "baslik": "Tek yüklü kiriş", "soru": "A noktasında mafsallı, C noktasında makaralı mesnedi olan ağırlıksız kirişin mesnet tepkilerini bulun.", "araliklar": [2, 3], "kuvvetler": [{"nokta": "B", "N": 500, "yon": "aşağı"}], "adimlar": ["sekil", "yatay", "sag", "sol", "kontrol"]},
+  {"id": "4.02", "konu": "Denge", "baslik": "İki yüklü kiriş", "soru": "A noktasında mafsallı, D noktasında makaralı mesnedi olan kirişin kendi ağırlığını ihmal ederek mesnet tepkilerini bulun.", "araliklar": [2, 3, 1], "kuvvetler": [{"nokta": "B", "N": 240, "yon": "aşağı"}, {"nokta": "C", "N": 360, "yon": "aşağı"}], "adimlar": ["sekil", "yatay", "sag", "sol", "kontrol"]},
+  {"id": "4.03", "konu": "Denge", "baslik": "Eğik yük altında denge", "soru": "A noktasında mafsallı, D noktasında makaralı mesnedi olan ağırlıksız kirişte yatay ve düşey mesnet tepkilerini hesaplayın.", "araliklar": [2, 2, 2], "kuvvetler": [{"nokta": "B", "N": 200, "yon": "sol-yukarı", "eksen": "y", "aci": 45}, {"nokta": "C", "N": 650, "yon": "aşağı"}], "adimlar": ["sekil", "ayir-1", "yatay", "sag", "sol", "kontrol"]}
 ]
 </script>
 <script>(()=>{
@@ -391,6 +369,7 @@ const term=n=>n<0?'('+fmt(n)+')':fmt(n)
 const sum=values=>values.map((v,i)=>i===0?fmt(v):(v<0?' − ':' + ')+fmt(Math.abs(v))).join('')
 const turn=m=>Math.abs(m)<1e-8?'dönme etkisi yok':m>0?'saat yönünün tersine':'saat yönünde'
 function solve(q){
+ if(q.yukler)return supportModel(q)
  const pts=[{x:0,y:0}]
  for(const d of q.araliklar)pts.push({x:pts.at(-1).x+d,y:0})
  if(q.yukseklik)pts.push({x:pts.at(-1).x,y:q.yukseklik})
@@ -409,6 +388,7 @@ function solve(q){
  return {q,pts,loads,fx,fy,m,r,angle,L,right,left,end:name(pts.length-1),balance:q.konu==='Denge'}
 }
 function explain(model,step){
+ if(model.q.yukler)return supportLesson(model,step)
  const {q,loads,fx,fy,m,r,angle,L,right,left,end,balance}=model
  const [kind,num]=step.split('-'),f=loads[num-1]
  const g=fmt
@@ -480,10 +460,114 @@ function explain(model,step){
  }
 }
 
+// Global axes: x right, y up. Couples are positive counterclockwise.
+function supportModel(q){
+ const {L,h,B}=q
+ const loads=q.yukler.map((l,i)=>{
+  let x=l.x,y=h,fx=0,fy=0,couple=0
+  if(l.tip==='tekil'){
+   fx=l.aci===90?0:l.F*Math.cos(rad(l.aci));fy=-l.F*Math.sin(rad(l.aci))
+  }else if(l.tip==='yatay')fx=l.H
+  else if(l.tip==='yan'){x=L;y=h/2;fx=-l.q*h}
+  else if(l.tip==='yayılı'){
+   const len=l.b-l.a
+   x=l.a+len*(l.q1+2*l.q2)/(3*(l.q1+l.q2))
+   fy=-len*(l.q1+l.q2)/2
+  }else if(l.tip==='çift')couple=l.M
+  return {...l,i,x,y,fx,fy,couple,m:x*fy-y*fx+couple}
+ })
+ const total=k=>loads.reduce((a,f)=>a+f[k],0)
+ const fx=total('fx'),fy=total('fy'),m=total('m'),ax=-fx,by=B?-m/B:0,ay=-fy-by,ma=B?0:-m
+ const model={q,loads,fx,fy,m,ax,ay,by,ma}
+ if(q.adimlar.includes('N')){
+  // The bottom-to-top local axis on both columns makes V = dM/ds.
+  const vertical=loads.find(l=>l.fy!==0),couple=loads.find(l=>l.couple!==0)
+  const a=vertical?.x??couple?.x??L
+  const point=vertical?.fy??0,C=couple?.couple??0
+  const ml=-ax*h,mid=ml+ay*a,last=mid-C+(ay+point)*(L-a)
+  const flat=(length,z)=>[[0,z],[length,z]]
+  model.plots={
+   N:[flat(h,-ay),flat(L,-ax),flat(h,-by)],
+   V:[flat(h,-ax),vertical?[[0,ay],[a,ay],[a,ay+point],[L,ay+point]]:flat(L,ay),flat(h,0)],
+   M:[[[0,0],[h,ml]],[[0,ml],[a,mid],...(C?[[a,mid-C]]:[]),...(a<L?[[L,last]]:[])],flat(h,0)]
+  }
+ }
+ return model
+}
+function supportLesson(model,step){
+ const {q,loads,fx,fy,m,ax,ay,by,ma,plots}=model
+ const {L,h,B}=q
+ const eq=(title,body,...math)=>({title,body,math})
+ const g=fmt
+ const signed=n=>n<0?' − '+g(-n):' + '+g(n)
+ const expression=(values)=>values.length?sum(values):'0'
+ const momentTerms=[]
+ for(const l of loads){
+  for(const [arm,v] of [[l.x,l.fy],[l.y,-l.fx],[null,l.couple]]){
+   if(!v||arm===0)continue
+   momentTerms.push((v<0?' − ':momentTerms.length?' + ':'')+g(Math.abs(v))+(arm===null?'':' · '+g(arm)))
+  }
+ }
+ const neg=by<0?' Bᵧ negatif çıktı. B’de aşağı yönlü tepki gerekir. Mesnet çekme taşıyamıyorsa temas kaybolur.':''
+ if(step==='sekil'){
+  const shape=h?'Çerçevenin açıklığı '+g(L)+' m, yüksekliği '+g(h)+' m. Yatay kuvvetler için düşey, düşey kuvvetler için yatay uzaklığı kullanacağız.':!B?'A’daki ankastre hem ötelemeyi hem dönmeyi engeller. Bu nedenle iki kuvvet bileşeniyle bir tepki momenti arayacağız.':B<L?'Kirişin boyu '+g(L)+' m, mesnetler arası uzaklık '+g(B)+' m. Çıkmadaki yüklerin moment kolunu da A’dan ölçelim.':'A mafsalı iki doğrultuda, B makarası yalnız düşey doğrultuda hareketi engeller. Kuvvetler için sağ ve yukarı, moment için saat yönünün tersi pozitiftir.'
+  return eq('Taşıyıcı sistemi tanıyalım',shape)
+ }
+ if(step.startsWith('yuk-')){
+  const l=loads[Number(step.split('-')[1])-1]
+  if(l.tip==='tekil'){
+   const a=g(Math.min(l.aci,180-l.aci))+'°'
+   return eq('Kuvveti bileşenlerine ayıralım','Açı yataydan ölçülüyor. Yatay bileşen '+(l.fx>0?'sağa':'sola')+', düşey bileşen aşağı yönelir. Yatay bileşenin etki çizgisi A’dan geçer.',
+     'Fₓ = '+(l.fx<0?'−':'')+g(l.F)+' · cos '+a+' ≈ '+g(l.fx)+' kN',
+     'Fᵧ = −'+g(l.F)+' · sin '+a+' ≈ '+g(l.fy)+' kN')
+  }
+  if(l.tip==='çift')return eq('Tekil momenti okuyalım','Kuvvet çifti yatay veya düşey kuvvet toplamını değiştirmez. Saat yönünde döndüğü için moment denklemine doğrudan eksi işaretiyle girer.','M₀ = '+g(l.couple)+' kN·m')
+  if(l.tip==='yan')return eq('Kolon yükünü tek kuvvete indirelim','Sağ kolondaki düzgün yayılı yükün bileşkesi sola yönelir. Etki çizgisi kolonun orta yüksekliğinden geçer.',
+   'Q = '+g(l.q)+' · '+g(h)+' = '+g(-l.fx)+' kN','y = '+g(h)+' / 2 = '+g(l.y)+' m')
+  const len=l.b-l.a,tri=l.q1!==l.q2,up=l.q2>l.q1
+  return eq(tri?'Üçgen yükün bileşkesi':'Yayılı yükün bileşkesi','Yük diyagramının alanı eşdeğer kuvvetin büyüklüğünü verir. '+(tri?'Etki çizgisi, yükün büyük olduğu '+(up?'sağ':'sol')+' uçtan itibaren tabanın üçte biri kadar içeridedir.':'Dikdörtgenin ağırlık merkezi yüklü aralığın ortasındadır.'),
+   'Q = '+g(Math.max(l.q1,l.q2))+' · '+g(len)+(tri?' / 2':'')+' = '+g(-l.fy)+' kN',
+   'x = '+(l.a?g(l.a)+' + ':'')+(tri&&up?'2 · ':'')+g(len)+(tri?' / 3':' / 2')+' ≈ '+g(l.x)+' m')
+ }
+ if(step==='scd')return eq('Serbest cisim diyagramı',B?'Mesnetleri kaldırıp yerlerine Aₓ, Aᵧ ve Bᵧ tepkilerini koyalım. Okları şimdilik pozitif yönde çiziyoruz. Negatif sonuç alırsak ilgili oku ters çevireceğiz.':'Ankastrenin yerine Aₓ, Aᵧ ve saat yönünün tersine Mₐ koyalım. Her tepkiyi ayrı bir denge denklemiyle bulabiliriz.','ΣFₓ = 0,   ΣFᵧ = 0,   ΣM<sub>A</sub> = 0')
+ if(step==='yatay'){
+  const terms=loads.filter(f=>f.fx).map(f=>f.fx)
+  return eq('Yatay denge',terms.length?'A’daki yatay tepki, dış yüklerin yatay bileşenlerinin toplamını dengeler. '+(ax<0?'Eksi işareti, tepkinin sola yöneldiğini gösterir.':'Tepki sağa yönelir.'):'Dış yüklerin yatay bileşeni yok. Bu nedenle A’daki yatay tepki sıfırdır.',
+    'ΣFₓ = Aₓ'+terms.map(signed).join('')+' = 0','Aₓ = '+g(ax)+' kN')
+ }
+ if(step==='moment')return eq('A noktasına göre moment',q.aciklama||(B?'Aₓ ve Aᵧ kuvvetlerinin moment kolları sıfırdır. '+(h&&fx?'Yatay yükün kolu, etki çizgisinin A’dan yüksekliğidir. ':'')+'Saat yönünün tersini pozitif alalım.'+neg:'Ankastredeki tepki momenti, yükün A etrafındaki döndürme etkisini dengeler. Saat yönünün tersini pozitif alalım.'),
+   'ΣM<sub>A</sub> = '+(B?g(B)+' · Bᵧ':'M<sub>A</sub>')+' + ('+momentTerms.join('').trim()+') = 0',
+   B?'Bᵧ = '+g(-m)+' / '+g(B)+' ≈ '+g(by)+' kN':'M<sub>A</sub> = '+g(ma)+' kN·m')
+ if(step==='dusey')return eq('Düşey denge',B?'Bᵧ değerini işaretiyle birlikte düşey denge denklemine yazalım. '+(ay<0?'A’daki tepki aşağı yönelir.':'A’daki tepki yukarı yönelir.'):'Düşey yüklerin tamamını A’daki ankastre karşılar.',
+  'ΣFᵧ = Aᵧ'+(B?signed(by):'')+loads.filter(v=>v.fy).map(v=>signed(v.fy)).join('')+' = 0',
+  'Aᵧ ≈ '+g(ay)+' kN')
+ if(step==='kontrol')return eq('Tepkileri kontrol edelim','Kuvvetleri ve momentleri tam duyarlıkla topladığımızda her üç denge denklemi de sağlanır. '+(B?neg.trim():'Pozitif tepki momenti saat yönünün tersinedir.'),
+   'Aₓ = '+g(ax)+' kN, Aᵧ = '+g(ay)+' kN, '+(B?'Bᵧ = '+g(by)+' kN':'M<sub>A</sub> = '+g(ma)+' kN·m'),
+   'ΣFₓ = '+expression([ax,fx])+' ≈ 0 kN',
+   'ΣFᵧ = '+expression(B?[ay,by,fy]:[ay,fy])+' ≈ 0 kN',
+   'ΣM<sub>A</sub> = '+g(m)+(B?' + '+g(B)+' · '+term(by):signed(ma))+' ≈ 0 kN·m')
+ const [left,beam,right]=plots[step]
+ const load=loads.find(l=>l.fy||l.couple)
+ const detail=[]
+ if(step==='N')detail.push('N<sub>sol</sub> = −Aᵧ, N<sub>kiriş</sub> = −Aₓ, N<sub>sağ</sub> = −Bᵧ')
+ if(step==='V')detail.push(load?.fy?'V<sub>son</sub> = '+g(ay)+signed(load.fy)+' = '+g(ay+load.fy)+' kN':'V<sub>sol</sub> = −Aₓ, V<sub>kiriş</sub> = Aᵧ')
+ if(step==='M'){
+  detail.push('M<sub>sol üst</sub> = −Aₓ · h = '+g(-ax)+' · '+g(h)+' = '+g(-ax*h)+' kN·m')
+  if(load)detail.push('M('+g(load.x)+' m, sol) = '+g(-ax*h)+signed(ay)+' · '+g(load.x)+' = '+g(beam[1][1])+' kN·m')
+  if(load?.couple)detail.push('M('+g(load.x)+' m, sağ) = '+g(beam[1][1])+signed(-load.couple)+' = '+g(beam[2][1])+' kN·m')
+ }
+ const values=pts=>pts.map(pt=>g(pt[1])).filter((z,i,a)=>!i||z!==a[i-1]).join(' → ')
+ const desc=step==='N'?'Normal kuvvet':step==='V'?'Kesme kuvveti':'Eğilme momenti'
+ const note=step==='N'?'Çekme pozitif, basınç negatiftir. Kolonlarda düşey tepkiyi, üst kirişte yatay tepkiyi eleman ekseninde dengeleyelim.':step==='V'?'Kolonları tabandan yukarı, kirişi soldan sağa okuyalım. Kesme kuvveti momentin eğimidir. '+(loads.some(l=>l.fy)?'Tekil düşey yük, kesme diyagramında bir sıçrama oluşturur.':'Yayılı yük olmadığından her elemanda kesme sabittir.'):'A ve B mesnetlerinde moment sıfırdır. Kesme kuvvetinin sabit olduğu aralıkta moment doğrusal değişir. '+(loads.some(l=>l.couple)?'Saat yönündeki tekil moment, kesitte yukarı yönlü bir sıçrama oluşturur.':'Rijit köşelerde kiriş ve kolon birbirine moment aktarabilir.')
+ const unit=step==='M'?' kN·m':' kN'
+ return eq(desc+' diyagramı',note,...detail,'Sol kolon · '+step+' = '+values(left)+unit,'Üst kiriş · '+step+' = '+values(beam)+unit,'Sağ kolon · '+step+' = '+values(right)+unit)
+}
+
 const g=fmt;
 
 const blue='#378ADD',ink='var(--force)',fg='var(--point)',dim='var(--muted)',edge='var(--edge)'
 function diagram(model,step,w,h){
+ if(model.q.yukler)return supportDiagram(model,step,w,h)
  const {q,pts,loads,L,end,balance,left,right,fx,fy,m,r,angle}=model
  const [mode,no]=step.split('-'),active=loads[no-1]
  const small=w<570, fs=small?13:Math.min(19,Math.max(16,w*.02)),sm=small?12:Math.max(14,fs-2)
@@ -696,10 +780,233 @@ function diagram(model,step,w,h){
  <g class="scene">${parts.join('')}</g></svg>`
 }
 
+function supportDiagram(model,step,w,h){
+ const {q,loads,ax,ay,by,ma,plots}=model
+ const {B,L,h:H}=q
+ const sm=w<570,fs=sm?13:17,size=sm?12:15
+ const ink='var(--force)',dark='var(--fg)',gray='var(--muted)',blue='#378ADD'
+ const buf=[],push=t=>buf.push(t)
+ function line(x,y,u,v,col=gray,t=1.2,dash=''){
+  push(`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${col}" stroke-width="${t}" stroke-dasharray="${dash||'none'}"/>`)
+ }
+ function label(x,y,s,col=dark,z=size,outline=true,anchor='middle'){
+  push(`<text x="${x}" y="${y}" font-size="${z}" fill="${col}" dominant-baseline="central" text-anchor="${anchor}" font-weight="580" ${outline?'paint-order="stroke" stroke="var(--diagram)" stroke-width="4" stroke-linejoin="round"':''}>${s}</text>`)
+ }
+ function head(x,y,a,n){
+  push(`<path d="M0 0 L${-n} ${-n*.4} V${n*.4}Z" fill="${blue}" transform="translate(${x} ${y}) rotate(${a})"/>`)
+ }
+ function arrow(x,y,u,v,dash='',th=sm?2.1:2.6,n=sm?10:13){
+  const a=Math.atan2(v-y,u-x)
+  n=Math.min(Math.hypot(v-y,u-x)*.55,n)
+  if(n<.6)return
+  line(x,y,u-(n-.5)*Math.cos(a),v-(n-.5)*Math.sin(a),blue,th,dash)
+  head(u,v,a*180/Math.PI,n)
+ }
+ function loop(x,y,r,sign){
+  const y0=y-sign*r
+  push(`<path d="M${x} ${y0} A${r} ${r} 0 1 ${sign>0?0:1} ${x+r} ${y}" fill="none" stroke="${blue}" stroke-width="2.3"/>`)
+  head(x+r,y,sign>0?-85:85,10)
+ }
+ const svg=()=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${q.baslik} · ${step}"><g class="scene">${buf.join('')}</g></svg>`
+ function dim(x,u,y,s,active=false){
+  const col=active?ink:gray
+  line(x,y,u,y,col,active?2:1)
+  for(const r of [x,u]){line(r,y-7,r,y+7,col);line(r-3,y+3,r+3,y-3,col)}
+  label((x+u)/2,y+(u-x<(active?(sm?68:89):(sm?32:45))?15:0),s,col)
+ }
+ if(plots?.[step]){
+  const series=plots[step],unit=step==='M'?'kN·m':'kN'
+  const limit=Math.max(1,...series.flatMap(row=>row.map(p=>Math.abs(p[1]))))
+  const start=sm?90:w*.22,end=w-(sm?36:w*.10),rh=(h-56)/3
+  label(16,21,step+' ('+unit+')',ink,fs,false,'start')
+  series.forEach((row,j)=>{
+   const base=36+(j+.5)*rh,length=j===1?L:H
+   const X=x=>start+x/length*(end-start),Y=v=>base-v/limit*rh*.28
+   label(sm?10:w*.065,base-8,['Sol kolon','Üst kiriş','Sağ kolon'][j],dark,size,false,'start')
+   label(sm?10:w*.065,base+10,j===1?'sol → sağ':'alt → üst',gray,sm?12:14,false,'start')
+   const coords=row.map(([x,v])=>X(x)+','+Y(v)).join(' ')
+   push(`<polygon points="${start},${base} ${coords} ${end},${base}" fill="${blue}" fill-opacity=".13"/>`)
+   line(start,base,end,base,gray,1.35)
+   for(const [a,z] of row)line(X(a),base,X(a),Y(z),blue,1.1,'3 3')
+   push(`<polyline points="${coords}" stroke="${blue}" stroke-width="2.5" fill="none"/>`)
+   if(row.every(p=>p[1]===row[0][1]))label((start+end)/2,Y(row[0][1])+(row[0][1]<0?12:-12),g(row[0][1]),ink)
+   else if(step==='V'){
+    for(const i of [0,2])label((X(row[i][0])+X(row[i+1][0]))/2,Y(row[i][1])+(row[i][1]<0?12:-12),g(row[i][1]),ink)
+   }else row.forEach(([x,v],k)=>{
+    const touch=row[k+1]?.[0]===x?-1:row[k-1]?.[0]===x?1:0
+    label(X(x)+touch*10,Y(v)+(v<0?12:-12),g(v),ink)
+   })
+  })
+  return svg()
+ }
+ const stage=q.adimlar.indexOf(step),scd=stage>=q.adimlar.indexOf('scd')
+ const target=step.startsWith('yuk-')?loads[+step.split('-')[1]-1]:null
+ if(target?.tip==='tekil'){
+  const l=target,dx=Math.sign(l.fx),a=Math.min(l.aci,180-l.aci)
+  const len=Math.min(w*.5,h*.62),vx=len*Math.cos(rad(a))*dx,vy=len*Math.sin(rad(a))
+  const x=w/2-vx/2,y=(h-vy)/2,X=x+vx,Y=y+vy
+  const r=sm?29:39
+  line(X,y,X,Y,gray,1,'4 4');line(x,Y,X,Y,gray,1,'4 4')
+  push('<g class="component">');arrow(x,y,X,y,'6 4');label((x+X)/2,y-20,'Fₓ = '+g(l.fx)+' kN',ink,fs);push('</g>')
+  push('<g class="component vertical">');arrow(x,y,x,Y,'6 4');label(x-dx*9,Y+20,'Fᵧ = '+g(l.fy)+' kN',ink,size);push('</g>')
+  arrow(x,y,X,Y)
+  push(`<path d="M${x+dx*r} ${y} A${r} ${r} 0 0 ${dx>0?1:0} ${x+dx*r*Math.cos(rad(a))} ${y+r*Math.sin(rad(a))}" stroke="${gray}" fill="none" stroke-width="1.5"/>`)
+  label(x+dx*(r+20)*Math.cos(rad(a/2)),y+(r+20)*Math.sin(rad(a/2)),g(a)+'°')
+  label(X,Y+20,g(l.F)+' kN',ink,fs)
+  return svg()
+ }
+ const y=H?h*.74:h*.54,t=H?h*.35:y
+ const span=H?Math.min(w*(sm?.49:.56),(y-t)*L/H*1.34):w*(sm?.72:.71)
+ const a=(w-span)/2,b=a+span,X=z=>a+span*z/L
+ const frameH=y-t
+ const beamWidth=sm?10:15
+ const path=H?'M'+a+' '+y+' V'+t+' H'+b+' V'+y:'M'+a+' '+y+' H'+b
+ for(const [col,width] of [['var(--edge)',beamWidth+3],['var(--steel)',beamWidth]])
+  push(`<path d="${path}" stroke="${col}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round" fill="none"/>`)
+ function joint(x){
+  push(`<circle cx="${x}" cy="${y}" r="${sm?3.5:4.7}" fill="var(--diagram)" stroke="var(--point)" stroke-width="2"/>`)
+ }
+ function support(x,roller){
+  if(!B){
+   line(x,y-33,x,y+33,dark,3)
+   for(let i=-27;i<=32;i+=6)line(x-10,y+i-6,x,y+i)
+  }else{
+   push(`<path d="M${x} ${y} l-12 22 h24 Z" stroke="var(--edge)" fill="var(--steel-top)" stroke-width="1.5"/>`)
+   if(roller)for(const i of [-8,0,8])push(`<circle cx="${x+i}" cy="${y+25}" r="2.6" stroke="var(--edge)" fill="var(--paper)"/>`)
+   const ground=y+(roller?29:23)
+   line(x-16,ground,x+16,ground,dark)
+   for(let i=-10;i<=13;i+=5)line(x+i,ground,x+i-4,ground+4)
+  }
+ }
+ if(!scd){support(a,false);if(B)support(X(B),true)}
+ joint(a);if(B)joint(X(B))
+ label(a-(scd?15:20),y+16,'A',dark,fs)
+ if(B)label(X(B)+(scd?15:21),y+16,'B',dark,fs)
+ const level=H?t+25:y+(h-y)*.68
+ const bounds=new Set([0,L,B])
+ for(const f of loads){
+  if(!scd&&f.tip==='yayılı'&&(!target||target.i>=f.i)){bounds.add(f.a);bounds.add(f.b)}
+  if(scd||f.tip!=='yayılı'||target===f)bounds.add(f.x)
+ }
+ const pts=[...bounds].sort((p,r)=>p-r)
+ if(target&&target.tip==='yayılı'){
+  dim(a,X(target.x),level,'x = '+g(target.x)+' m',true)
+ }else if(step==='moment'&&!H&&B){
+  dim(a,X(B),level,'AB = '+g(B)+' m',true)
+  for(const l of loads){
+   const xx=X(l.x)
+   line(xx,y+beamWidth,xx,level-7,gray,1,'3 4')
+   label(xx,y+(h-y)*.32,g(l.x)+' m',ink,sm?12:14)
+  }
+ }else{
+  for(let i=1;i<pts.length;i++)dim(X(pts[i-1]),X(pts[i]),level,g(pts[i]-pts[i-1])+' m')
+ }
+ if(H){
+  const vx=a+16,arm=target?.tip==='yan'?frameH/2:frameH
+  line(vx,y,vx,y-arm,gray,1)
+  for(const yy of [y,y-arm])line(vx-4,yy,vx+4,yy)
+  label(vx+5,y-arm/2,g(H*arm/frameH)+' m',step==='moment'||target?.tip==='yan'?ink:gray)
+ }
+ const roof=t-beamWidth/2-2
+ const high=H?Math.min(t-42,h*.21):Math.min(h*.31,w*.22)
+ const tag=(x,y,s)=>label(Math.min(w-39,Math.max(39,x)),y,s,ink,sm?12:16)
+ const active=(yes)=>push('<g opacity="'+(yes?1:.22)+'">')
+ for(const l of loads){
+  const x=X(l.x),toPoint=scd||target&&l.i<=target.i
+  const show=!target?step==='yatay'?!!l.fx:step==='dusey'?!!l.fy:true:target===l
+  active(show)
+  if(l.tip==='yayılı'&&(!toPoint||target===l)){
+   const u=X(l.a),v=X(l.b),max=Math.max(l.q1,l.q2)
+   const y1=roof-high*l.q1/max,y2=roof-high*l.q2/max
+   const n=Math.max(5,Math.round((v-u)/(sm?15:23)))
+   if(target===l)push('<g opacity=".26">')
+   push(`<polygon points="${u},${roof} ${u},${y1} ${v},${y2} ${v},${roof}" fill="${blue}" fill-opacity=".07"/>`)
+   line(u,y1,v,y2,blue,1.4)
+   for(let j=0;j<=n;j++){
+    const k=u+j*(v-u)/n
+    arrow(k,y1+j*(y2-y1)/n,k,roof,'',1.35,sm?6:8)
+   }
+   if(target===l)push('</g>')
+   else tag((u+v)/2,roof-high-16,'q = '+g(max)+' kN/m')
+  }
+  if(l.tip==='yan'&&!toPoint){
+   const outer=b+Math.min(w*.15,86)
+   line(outer,t,outer,y,blue)
+   for(let i=0;i<=8;i++)arrow(outer,t+frameH*i/8,b+beamWidth/2+2,t+frameH*i/8,'',1.45,8)
+   tag((outer+b)/2,t-20,g(l.q)+' kN/m')
+  }
+  if(l.tip==='çift'){
+   const r=sm?21:26
+   loop(x,t-6,r,Math.sign(l.M))
+   tag(x,t-r-23,g(Math.abs(l.M))+' kN·m')
+  }
+  if(l.tip==='tekil'&&l.aci!==90&&!scd){
+   const dx=Math.sign(l.fx),angle=Math.min(l.aci,180-l.aci)
+   const len=Math.min(high*1.12,(dx>0?x-26:w-x-26)/Math.cos(rad(angle)),span*.29/Math.cos(rad(angle)))
+   const u=x-dx*len*Math.cos(rad(angle)),v=roof-len*Math.sin(rad(angle)),r=sm?19:30
+   line(x,roof,x-dx*(r+23),roof,gray,1,'4 3')
+   arrow(u,v,x,roof)
+   push(`<path d="M${x-dx*r} ${roof} A${r} ${r} 0 0 ${dx>0?1:0} ${x-dx*r*Math.cos(rad(angle))} ${roof-r*Math.sin(rad(angle))}" fill="none" stroke="${gray}" stroke-width="1.2"/>`)
+   tag(u,v-16,g(l.F)+' kN')
+   label(x-dx*(r+14)*Math.cos(rad(angle/2)),roof-(r+14)*Math.sin(rad(angle/2)),g(angle)+'°',dark,size)
+  }else if(l.fy&&(toPoint||l.tip==='tekil')){
+   const shifted=sm&&loads.some(z=>z.i!==l.i&&z.fy&&Math.abs(X(z.x)-x)<59&&z.x<l.x)
+   const top=roof-high+(shifted?24:0)
+   arrow(x,top,x,roof,l.fx?'6 4':'')
+   tag(x,top-15,g(Math.abs(l.fy))+' kN')
+   if(l.fx){
+    const dir=Math.sign(l.fx),len=Math.min(88,span*.185)
+    const flip=dir>0?b-x<=len+20:x-a<=len+20
+    const u=x+dir*len*(flip?-1:1)
+    arrow(flip?u:x,y,flip?x:u,y,'5 4',2,10)
+    tag((x+u)/2,y+18,g(Math.abs(l.fx))+' kN')
+   }
+  }
+  if(l.tip==='yatay'||l.tip==='yan'&&toPoint){
+   const dir=Math.sign(l.fx),yy=y-l.y/H*frameH
+   const u=x-dir*Math.min(96,w*.185)
+   arrow(u,yy,x-dir*9,yy)
+   tag(u,yy-16,g(Math.abs(l.fx))+' kN')
+  }
+  push('</g>')
+ }
+ if(scd){
+  const known=k=>stage>=q.adimlar.indexOf(k)
+  const highlight=k=>step==='scd'||step===k||step==='kontrol'
+  const dh=Math.min(62,a-8),dv=Math.min(54,(h-y)*.59)
+  active(highlight('yatay'))
+  if(known('yatay')&&Math.abs(ax)<1e-8)label(H?a-28:a-12,y-(B?22:18),'Aₓ = 0',ink)
+  else{
+   if(known('yatay')&&ax<0)arrow(a-6,y,a-dh,y)
+   else arrow(a-dh,y,a-6,y)
+   label(a-dh+9,y-14,'Aₓ',ink)
+  }
+  push('</g>')
+  const reaction=(x,v,k,s)=>{
+   active(highlight(k))
+   if(known(k)&&v<0)arrow(x,y+7,x,y+dv)
+   else arrow(x,y+dv,x,y+7)
+   label(x,y+dv+12,s,ink)
+   push('</g>')
+  }
+  reaction(a,ay,'dusey','Aᵧ')
+  if(B)reaction(X(B),by,'moment','Bᵧ')
+  else{
+   active(highlight('moment'))
+   loop(a+38,y-44,18,known('moment')?Math.sign(ma):1)
+   label(a+38,y-73,'Mₐ',ink)
+   push('</g>')
+  }
+ }
+ return svg()
+}
+
 
 
 const $=id=>document.getElementById(id)
 const paths={
+ '6. Mesnet tepkileri':'M2 8h20M6 8l-4 8h8L6 8m12 0-4 8h8L18 8M2 19h8m4 0h8',
+ '7. Çerçeveler':'M4 19V5h16v14M2 20h4m12 0h4M8 5v4H4m12-4v4h4',
  moon:'M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z',
  sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
  save:'M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z',
@@ -752,7 +1059,10 @@ function drawer(on){
  $('menu').setAttribute('aria-expanded',on)
  document.querySelector('main').inert=on
  document.querySelector('header').inert=on
- if(on)$('close').focus()
+ if(on){
+  $('close').focus()
+  $('topics').querySelector('.current')?.scrollIntoView({block:'nearest'})
+ }
 }
 function redraw(){
  const step=model.q.adimlar[idx]
@@ -789,11 +1099,16 @@ function route(){
  $('title').textContent='Örnek '+q.id
  $('category').textContent=q.konu
  $('prompt').textContent=q.soru
+ $('credit').hidden=!q.sayfa
+ $('credit').textContent=q.sayfa?'Dr. Filiz Kolcu · Mekanik ve Statik – Yapı Statiği Ders Notu (2026) · s. '+q.sayfa:''
+ document.body.dataset.chapter=q.sayfa?q.id[0]:''
  document.title='Örnek '+q.id+' · '+q.baslik+' | StatikLab'
  opened.clear();opened.add(q.konu)
  $('search').value=''
  bookmark();sidebar();move(0,false)
  $('topics').scrollTop=0
+ const selected=$('topics').querySelector?.('.current')
+ if(selected&&$('topics').clientHeight) $('topics').scrollTop=Math.max(0,selected.getBoundingClientRect().bottom-$('topics').getBoundingClientRect().bottom+18)
  drawer(false)
  window.scrollTo(0,0)
 }
@@ -832,10 +1147,16 @@ function init(){
   const topic=btn.dataset.topic,show=btn.getAttribute('aria-expanded')==='false'
   btn.setAttribute('aria-expanded',show)
   btn.nextElementSibling.hidden=!show
-  if(show)opened.add(topic);else opened.delete(topic)
+  if(show){
+   opened.add(topic)
+   if(!$('search').value)for(const other of $('topics').querySelectorAll('.group')){
+    if(other!==btn){other.setAttribute('aria-expanded','false');other.nextElementSibling.hidden=true;opened.delete(other.dataset.topic)}
+   }
+   $('topics').scrollTop+=btn.getBoundingClientRect().top-$('topics').getBoundingClientRect().top
+  }else opened.delete(topic)
  }
  document.addEventListener('click',e=>{
-  const link=e.target.closest('.entry')
+  const link=e.target.closest('.entry, .chapters a')
   if(link){drawer(false);$('bookmarks').close();if(link.hash===location.hash)route()}
  })
  $('menu').onclick=()=>drawer(true)
