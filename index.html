@@ -7,7 +7,34 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="StatikLab" />
-    <link rel="manifest" href="./manifest.json" />
+    <style>html{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light;background-color:#f6f8fc}html[data-tema=koyu]{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background-color:#0d182a}</style>
+    <script>
+      // Ana uygulama yüklenmeden, ilk boyamada kayıtlı temayı kullan.
+      (() => {
+        const root = document.documentElement
+        let theme
+        try {
+          const saved = localStorage.getItem('statiklab:v2:preferences')
+          try { theme = saved && JSON.parse(saved)?.theme } catch {}
+          theme = theme || localStorage.getItem('tema')
+        } catch {}
+        root.dataset.tema = theme === 'koyu' ? 'koyu' : 'acik'
+
+        const color = document.querySelector('meta[name="theme-color"]')
+        const manifest = document.createElement('link')
+        manifest.rel = 'manifest'
+        const apply = () => {
+          const dark = root.dataset.tema === 'koyu'
+          const file = dark ? './manifest-koyu.json' : './manifest.json'
+          if (manifest.getAttribute('href') === file) return
+          color.content = dark ? '#0e1726' : '#2563e9'
+          manifest.href = file
+        }
+        apply()
+        if (location.protocol !== 'file:') document.head.appendChild(manifest)
+        new MutationObserver(apply).observe(root, {attributes:true, attributeFilter:['data-tema']})
+      })()
+    </script>
     <link rel="apple-touch-icon" href="./statiklab-192.png" />
     <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzOCAzOCIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik0zIDMxIDE3IDZhMi4xIDIuMSAwIDAgMSAzLjcgMEwzNSAzMSIgc3Ryb2tlPSIjMjU2M2ViIiBzdHJva2Utd2lkdGg9IjQuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMyAzMWgzMk0xMiAxNmgxNEwxNyAzMSIgc3Ryb2tlPSIjMjU2M2ViIiBzdHJva2Utd2lkdGg9IjMuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8ZyBmaWxsPSIjZmZmIiBzdHJva2U9IiMyNTYzZWIiIHN0cm9rZS13aWR0aD0iMi43Ij48Y2lyY2xlIGN4PSI0IiBjeT0iMzEiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzNCIgY3k9IjMxIiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMTkiIGN5PSI1LjUiIHI9IjMiLz48L2c+PC9zdmc+Cg==" />
     <title>StatikLab · Statik ve Mukavemet</title>
