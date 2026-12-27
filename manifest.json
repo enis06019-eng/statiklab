@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "StatikLab",
+  "short_name": "StatikLab",
+  "description": "Statik, mukavemet ve yapı metrajı sorularını adım adım çöz.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8fc",
+  "theme_color": "#2563e9",
+  "categories": ["education"],
+  "icons": [
+    {"src": "statiklab-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "statiklab-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
